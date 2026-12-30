@@ -1,6 +1,6 @@
 # AI status
 
-**It works on the PC and on the board, at full speed** (30th December 2026). It is at https://github.com/esp32-systems/interact, which is private. There is no release.
+**It works on the PC and on the board, at full speed** (30th December 2026). **Version 1.0 is released**, and its own files were tried on Linux, Windows (Wine) and the board. It is at https://github.com/esp32-systems/interact, which is public, on the web page, and in the launcher (v1.4).
 
 Read this first. It is for whoever picks the project up.
 

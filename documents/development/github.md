@@ -1,6 +1,6 @@
 # GitHub, and putting it on the board
 
-The repository is https://github.com/esp32-systems/interact. It is private until a release has been downloaded and run.
+The repository is https://github.com/esp32-systems/interact. It is public. It was made so just before the first release, not after (the owner, 30th December 2026), as GitHub wouldn't build a private one.
 
 `.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
 

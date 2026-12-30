@@ -14,4 +14,4 @@ The owner asked for this on 30th December 2026, to be made as the other systems 
 - [x] Tried on the board, and its speed measured
 - [ ] Games played by hand
 - [x] A repository on GitHub
-- [ ] A release, and making it public
+- [x] A release, and making it public
