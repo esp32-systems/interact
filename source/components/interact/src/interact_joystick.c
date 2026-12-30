@@ -14,7 +14,8 @@
 //
 //          1 the left hand one's fire button, 2 its knob, 4 the right hand one's button, 5 its knob
 //
-//      A button that isn't pressed reads $80, and 0 when it is. A knob gives a number, from 0.
+//      A button that isn't pressed reads $80, and 0 when it is. A knob gives 0 to $80 : the diagnostic tape's
+//      gauges are from one to the other.
 //
 //      The first player's is the first gamepad, and on the keyboard the arrow keys, with right Ctrl or right Alt to fire. Page
 //      Up and Page Down turn the knob. The second player's is the second gamepad, and the numeric pad : 8 4 6 2, 0 to fire, 7
@@ -30,9 +31,9 @@
 
 #define PLAYERS         (2)
 #define STICK_PUSHED    (64)                                                        // Of 127
-#define KNOB_STEP       (3)                                                         // A frame, by a key or button
-#define KNOB_CENTRE     (0x80)
-#define KNOB_MOST       (0xFF)
+#define KNOB_STEP       (2)                                                         // A frame, by a key or button
+#define KNOB_CENTRE     (0x40)
+#define KNOB_MOST       (0x80)
 #define BUTTON_UP       (0x80)
 
 enum { LESS = 32,MORE = 64 };                                                       // Turn the knob

@@ -106,7 +106,7 @@ void IFCJoystickUpdate(void);                                                   
 uint8_t IFCJoystickRead(void);                                                      // $3807
 uint8_t IFCJoystickAnalogue(int channel);                                           // The A/D converter's
 void IFCJoystickSet(int player,int bits);                                           // control.py's, until the next
-void IFCJoystickSetKnob(int player,int value);                                      // 0-255
+void IFCJoystickSetKnob(int player,int value);                                      // 0-128
 int IFCJoystickGetKnob(int player);
 void IFCJoystickSetSwapped(bool on);                                                // The first player has the right hand one
 bool IFCJoystickIsSwapped(void);

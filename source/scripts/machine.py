@@ -37,7 +37,7 @@ def MemoryCommand(link,storage,words,args):
 def ResetKeyCommand(link,storage,words,args):
     link.Command("RESETKEY")
 
-@Command("knob [player] [value]","turn a joystick's knob, 0 to 255 (in decimal)","input",(0,2))
+@Command("knob [player] [value]","turn a joystick's knob, 0 to 128 (in decimal)","input",(0,2))
 def KnobCommand(link,storage,words,args):
     if len(words) == 1: words = [ "1",words[0] ]
     for player in [ words[0] ] if words else [ "1","2" ]:

@@ -37,7 +37,7 @@
 //      PEEK <address> <n>          OK <data> : up to 4096 bytes, as the 8080 sees them (I/O too)
 //      POKE <address> <data>       As if the 8080 did
 //      JOYSTICK <player> <bits>    0 or 1 : 1 up, 2 down, 4 left, 8 right, 16 fire, until the next
-//      KNOB <player> [value]       OK <value> : a joystick's knob, 0-FF
+//      KNOB <player> [value]       OK <value> : a joystick's knob, 0-80
 //      VOICES                      OK, and in decimal the eight latches (0-3), $3000's mixer bits, the chip's mixer and
 //                                  envelope pins, inhibit, the SLF in tenths of Hz, the VCO in Hz, whether the SLF
 //                                  controls it, and the envelope, 0-100
@@ -327,7 +327,7 @@ static void _Knob(void) {
     uint32_t player,value;
     if (!_Number(1,&player) || player > 1) { _Error("arguments",0);return; }
     if (argumentCount > 2) {
-        if (!_Number(2,&value) || value > 0xFF) { _Error("arguments",0);return; }
+        if (!_Number(2,&value) || value > 0x80) { _Error("arguments",0);return; }
         IFCJoystickSetKnob(player,value);
     }
     _Reply("OK");_AddText(" %X",IFCJoystickGetKnob(player));

@@ -12,15 +12,17 @@
 //      It has 7 rows of 8, at $3800 to $3806, which read 0 for a key that is down. The ROM's key number is the row x 8, and the
 //      bit from 7 down to 0, so the numbers from 8 up are characters from "+" on, less 35. Here a key is that number.
 //
-//      From the PC, a letter is that key. The others go by the character : SHIFT 2 on the PC is @, which is a key by itself on
+//      From the PC, a letter is that key. The others go by the character : SHIFT 8 on the PC is *, which is a key by itself on
 //      the Interact, so SHIFT is let go. As the ROM has it a letter alone is small, and with SHIFT a capital, but most programs
-//      take them as the same. # & and some others aren't on it.
+//      take them as the same. # & @ and some others aren't on it (the ROM has numbers for
+//      : < > and @ as keys, but the first three are on the 7, 0 and 1, and there is no @).
 //
 //          RETURN      Return              BACK SPACE  Backspace, Delete       TAB     Tab
 //          CONTROL     Ctrl                SHIFT LOCK  Caps Lock               SHIFT   Shift
 //
 //      The ROM looks 60 times a second, and takes a key that it has seen twice, if it is the only one down. A typed key is
-//      held for long enough for that. The next waits until the program has taken it, or two seconds.
+//      held for long enough for that. The next waits until the program has taken it, or two seconds. BASIC throws away what is
+//      pressed while it is busy, so after RETURN it also waits until the screen has been still for a while.
 //
 
 #include <string.h>
@@ -37,10 +39,13 @@
 #define RETURN          (5)
 #define SPACE           (6)
 
+#define SCREEN_SIZE     (IFC_VIDEO_HEIGHT * 32)
 #define TYPE_MAX        (1024)                                                      // Waiting to be typed, at most
 #define DOWN_FRAMES     (4)                                                         // A key is held so long,
 #define UP_FRAMES       (4)                                                         // then let go so long,
 #define UNREAD_FRAMES   (120)                                                       // and at most this until it is taken.
+#define STILL_FRAMES    (15)                                                        // After RETURN, the screen is still for this,
+#define BUSY_FRAMES     (600)                                                       // or this has gone by
 
 //
 //      What each key gives, by itself and with SHIFT, from the ROM.
@@ -66,6 +71,8 @@ static int typeStart = 0,typeCount = 0;
 static int typedKey = -1;                                                           // The one that is being typed,
 static uint8_t typedWith;                                                           // with SHIFT, or CONTROL
 static int typedFrames;
+static int stillFrames;                                                             // That the screen hasn't changed for
+static uint32_t screenSum;
 
 static inline void _Press(int key) { matrix[key >> 3] |= 0x80 >> (key & 7); }
 
@@ -151,15 +158,27 @@ bool IFCTypeText(const uint8_t *text,int count) {
 
 int IFCTypingLeft(void) { return typeCount + (typedKey >= 0 ? 1 : 0); }
 
+/**
+ * @brief      Has what RETURN began finished ? It is asked each frame.
+ */
+static bool _IsStill(void) {
+    const uint8_t *screen = IFCGetScreen();
+    uint32_t sum = 0;
+    for (int i = 0;i < SCREEN_SIZE;i++) sum = sum * 31 + screen[i];
+    stillFrames = (sum == screenSum) ? stillFrames + 1 : 0;
+    screenSum = sum;
+    return stillFrames >= STILL_FRAMES || typedFrames >= BUSY_FRAMES;
+}
+
 static void _Type(void) {
     if (typedKey >= 0) {
         typedFrames++;
         const int after = typedFrames - DOWN_FRAMES - UP_FRAMES;
-        if (after >= UNREAD_FRAMES || (after >= 0 && !IFCIsKeyUnread())) typedKey = -1;
+        if (after >= UNREAD_FRAMES || (after >= 0 && !IFCIsKeyUnread())) if (typedKey != RETURN || _IsStill()) typedKey = -1;
     }
     if (typedKey < 0) {
         if (typeCount == 0) return;
-        typedKey = _KeyFor(typing[typeStart],&typedWith);typedFrames = 0;
+        typedKey = _KeyFor(typing[typeStart],&typedWith);typedFrames = 0;stillFrames = 0;
         typeStart = (typeStart + 1) % TYPE_MAX;typeCount--;
     }
     if (typedFrames >= DOWN_FRAMES) return;
