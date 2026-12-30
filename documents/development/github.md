@@ -1,8 +1,10 @@
 # GitHub, and putting it on the board
 
-**There is no repository on GitHub yet : where it goes is the owner's choice.** Before the first push, run `python3 /aux/systems/common/audit.py interact`. `source/scripts/flash.py` expects `esp32-systems/interact`.
+The repository is https://github.com/esp32-systems/interact. It is private until a release has been downloaded and run.
 
-`.github/workflows/build.yml` will have GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
+**GitHub hasn't built it yet** (30th December 2026) : it says that recent account payments have failed, or the spending limit has to be raised.
+
+`.github/workflows/build.yml` has GitHub build three things, each time `main` is pushed (unless only `development` or `components` documents changed) :
 
 | | |
 | --- | --- |

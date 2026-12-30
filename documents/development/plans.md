@@ -11,6 +11,7 @@ The owner asked for this on 30th December 2026, to be made as the other systems 
 - [x] Every tape compared with MAME, on the PC
 - [x] Tests, and the documents
 - [x] Built for Windows and for the board
-- [ ] Tried on the board, and its speed measured
+- [x] Tried on the board, and its speed measured
 - [ ] Games played by hand
-- [ ] A repository on GitHub, and a release
+- [x] A repository on GitHub
+- [ ] A release, and making it public

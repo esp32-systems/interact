@@ -30,6 +30,8 @@
 #define SHOWN_BYTES     (IFC_VIDEO_WIDTH / 4)                                       // and those that are seen
 #define LEFT            ((DSP_WIDTH - IFC_VIDEO_WIDTH * DOT_W) / 2)
 #define TOP             ((DSP_HEIGHT - IFC_VIDEO_HEIGHT * DOT_H) / 2)
+_Static_assert(DOT_H <= DSP_ROW_LINES,"The board's display can't output so many lines at once");
+
 #define FULL            (255)
 #define HALF            (128)
 

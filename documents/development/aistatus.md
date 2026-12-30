@@ -1,6 +1,6 @@
 # AI status
 
-**It works on the PC. It is built for the board, but hasn't been on it** (30th December 2026). There is no release, and no remote repository.
+**It works on the PC and on the board, at full speed** (30th December 2026). It is at https://github.com/esp32-systems/interact, which is private. There is no release.
 
 Read this first. It is for whoever picks the project up.
 
@@ -29,6 +29,7 @@ An emulator of the Interact Family Computer for the Olimex ESP32-P4-PC, and for 
 
 ## Known traps
 
+- **`DSPRowOutput()` does at most `DSP_ROW_LINES` lines on the board**, and crashed with more, while the PC's does any number. The compiler checks it now.
 - **MAME's cassette doesn't play by itself** : a script has to call `play()`, and press L. Otherwise every picture is the prompt.
 - **The ROM writes $3000 at each interrupt**, so what is poked there is soon lost. Tests stop it first, with `di` and a loop.
 - **BASIC throws away keys that are pressed while it is busy.** That is why typing waits after RETURN.

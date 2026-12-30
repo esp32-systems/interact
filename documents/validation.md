@@ -1,6 +1,13 @@
 # Validation
 
-Programs from outside that were tried, and what was seen. All of this was on the PC, on 30th December 2026. **It has not been tried on the board yet.**
+Programs from outside that were tried, and what was seen. On 30th December 2026, on the PC but for the next part.
+
+## On the board
+
+- `hangman` and `grenouille` load in a few seconds and run at full speed, 60.1 frames a second, all of them drawn. That is 40% of core 0 for the first and 64% for the second, which moves most of its picture. Flat out, `hangman` is 10.7 times real speed.
+- BASIC : a program was typed in, run, saved to the card, and loaded again.
+- The owner tried it, and it works.
+- The other tapes, gamepads and the mouse weren't tried there.
 
 ## The 8080
 
@@ -22,7 +29,7 @@ Of the 51, three are the same in that neither starts them (`limits.md`).
 
 Each was also loaded at the real speed, and with 16K. The real speed gave the same picture, apart from those that move. With 16K only `credits-avec-imprimante` and `basic3v2` differ.
 
-**The games were left at their first screens, so they weren't played**, and no one has listened to them.
+**On the PC the games were left at their first screens, so they weren't played.**
 
 ## The rest
 
