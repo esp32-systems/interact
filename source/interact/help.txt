@@ -1,0 +1,17 @@
+  -load <tape>        put a tape in (.k7 or .cin), and load and run it
+  -tape <tape>        only put it in ; - is none
+  -realtape           tapes at their real speed (not flat out while one turns)
+  -memory <16|48>     how much, in K
+  -type <text>        type it, once a tape that -load loads is running : \n is RETURN
+  -speed <n>          run at n times the speed (1-16) ; 0, or max, is flat out
+  -frames <n>         run for n frames, then close
+  -screenshot <file>  save the display, as a PPM file on the PC, when it closes
+  -dump <file>        save the memory when it closes : $4000 to $FFFF, then the registers and
+                      the sound, as text
+
+Print Screen (or F12) the menu, Scroll Lock the debugger, Ctrl-F12 turbo, Ctrl-Escape restart,
+Ctrl-Backspace the reset button.
+
+Its ROM goes in systems/roms/interact on the storage : see documents/roms.md.
+
+Example : interact -load hangman.cin
