@@ -99,13 +99,13 @@ Print Screen opens it over the display, and the Interact stops until it is close
 | Speed | Normal, 2, 4 or 8 times, or Turbo |
 | Volume | |
 
-The settings, and which tape is in, are kept in `interact.cfg` (on the SD card, in `/interact`).
+The settings, and which tape is in, are kept in `interact.cfg` (on the SD card, in `/software/interact`).
 
 ## Tapes
 
 - **`.cin` and `.k7`** are the same thing : the bytes that were on the tape.
 - **A program can read more from its tape**, from where it stopped. To load something else, put that tape in with the menu, and then tell the program to load.
-- **What a program saves goes on the end of `saves.k7`** (on the SD card, in `/interact`), and never on the tape that is in. To load it, put `saves.k7` in. It is read from its start, so rename it, or delete it, to begin another.
+- **What a program saves goes on the end of `saves.k7`** (on the SD card, in `/software/interact`), and never on the tape that is in. To load it, put `saves.k7` in. It is read from its start, so rename it, or delete it, to begin another.
 
 ### BASIC
 

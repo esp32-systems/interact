@@ -25,7 +25,7 @@ FRAME_RATE = 60.1
 PARTS = [("8080","the 8080, the tape, and sound when a program changes it"),("Video","making the picture"),("Others","the rest of the sound, the keyboard and joysticks")]
 REGISTERS = ["AF","BC","DE","HL","SP","PC","IFF"]
 FLAGS = ("AF","SZ-A-P-C")
-START_DIRECTORY = "/interact"
+START_DIRECTORY = "/software/interact"
 LOAD_AT = None
 TYPING = None                                                                   # It says
 

@@ -24,7 +24,7 @@
 #ifdef RUNTIME
 #define FILE_NAME       "/interact.cfg"
 #else
-#define FILE_NAME       "/interact/interact.cfg"                                            // The rest of the card is for other things.
+#define FILE_NAME       "/software/interact/interact.cfg"                           // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (1024)                                                      // The most that is read
 
@@ -79,7 +79,7 @@ bool SETSave(void) {
     for (int i = 0;i < SETTINGS;i++) size += snprintf(data + size,sizeof(data) - size,"%s %d\n",settings[i].name,settings[i].get());
     if (IFCTapeName()[0] != '\0') size += snprintf(data + size,sizeof(data) - size,"tape %s\n",IFCTapeName());
     #ifndef RUNTIME
-    if (STGIsAvailable()) FSCreateDirectory("/interact");
+    if (STGIsAvailable()) FSCreateDirectory("/software"),FSCreateDirectory("/software/interact");
     #endif
     int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_WRITE | FSMODE_CREATE) : -1;
     if (h < 0) return false;

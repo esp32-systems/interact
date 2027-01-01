@@ -39,7 +39,7 @@
 #ifdef RUNTIME
 #define SAVES           "/saves.k7"
 #else
-#define SAVES           "/interact/saves.k7"                                        // (The rest of the card is for other things.)
+#define SAVES           "/software/interact/saves.k7"                               // (The rest of the card is for other things.)
 #endif
 
 #define CELL_0          (8)                                                         // Lines
@@ -232,7 +232,7 @@ bool IFCTapeIsTurning(void) {
  */
 static void _Save(void) {
     #ifndef RUNTIME
-    if (STGIsAvailable()) FSCreateDirectory("/interact");
+    if (STGIsAvailable()) FSCreateDirectory("/software"),FSCreateDirectory("/software/interact");
     #endif
     int32_t h = STGIsAvailable() ? FSOpenMode(SAVES,FSMODE_WRITE | FSMODE_APPEND) : -1;
     if (h < 0) { LOG("Can't write %s",SAVES);return; }
