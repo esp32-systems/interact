@@ -31,6 +31,8 @@ After the reset button, the ROM also offers "R TO RESTART" if there is a program
 
 | Option | Does |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-load <tape>` | Put a tape in, load it, and run it |
 | `-tape <tape>` | Only put it in. `-` is none |
 | `-realtape` | Tapes at their real speed |
