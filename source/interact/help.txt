@@ -9,7 +9,7 @@
   -dump <file>        save the memory when it closes : $4000 to $FFFF, then the registers and
                       the sound, as text
 
-Print Screen (or F12) the menu, Scroll Lock the debugger, Ctrl-F12 turbo, Ctrl-Escape restart,
+Ctrl-F11 the menu, Scroll Lock the debugger, Ctrl-F12 turbo, Ctrl-Escape restart,
 Ctrl-Backspace the reset button.
 
 Its ROM goes in systems/roms/interact on the storage : see documents/roms.md.

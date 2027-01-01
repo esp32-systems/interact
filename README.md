@@ -10,7 +10,7 @@ This is an emulator for the Interact Family Computer, an American home computer 
 | **The picture** | 112 x 77 dots, four colours at once from 8, which can change down the screen. |
 | **Sound** | The SN76477, and the one bit sound. |
 | **Joysticks** | Two, with their knobs : gamepads, the keyboard or the mouse. |
-| **The menu (Print Screen)** | Tapes, joysticks, memory, the volume and the speed. |
+| **The menu (Ctrl-F11)** | Tapes, joysticks, memory, the volume and the speed. |
 | **The debugger (Scroll Lock)** | The registers, code disassembled, the stack and memory. Step, step over, run to a breakpoint, reset. |
 
 ```

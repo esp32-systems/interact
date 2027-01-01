@@ -23,7 +23,7 @@ Options go after `ARGS=`, in quotes : `make -C source/interact run ARGS="-load h
 
 "DEPRESS L TO LOAD TAPE" appears. There is nothing else in the machine : BASIC is on a tape too.
 
-**The quickest way** : Print Screen for the menu, "Tape" to choose one, then "Load and run the tape". It presses L for you.
+**The quickest way** : Ctrl-F11 for the menu, "Tape" to choose one, then "Load and run the tape". It presses L for you.
 
 After the reset button, the ROM also offers "R TO RESTART" if there is a program in memory.
 
@@ -58,7 +58,7 @@ build/interact -headless -storage disks -load basic.cin -type 'PRINT 6*7\n' -spe
 
 | Key | Does |
 | --- | --- |
-| Print Screen | The menu |
+| Ctrl-F11 | The menu |
 | Scroll Lock | The debugger : stop, and run again |
 | Ctrl-F12 | Turbo : as fast as it will go, and back to normal |
 | Ctrl-Escape | Restart : turn it off and on, clearing the memory |
@@ -86,7 +86,7 @@ The mouse's left button is fire as well.
 
 ## The menu
 
-Print Screen opens it over the display, and the Interact stops until it is closed. Up and Down choose, Left and Right change, Return does it, and Print Screen or Escape closes it. In a list Page Up and Page Down move faster, a letter goes to the next name that starts with it, and Escape goes back.
+Ctrl-F11 opens it over the display, and the Interact stops until it is closed. Up and Down choose, Left and Right change, Return does it, and Ctrl-F11 or Escape closes it. In a list Page Up and Page Down move faster, a letter goes to the next name that starts with it, and Escape goes back.
 
 | Item | |
 | --- | --- |
@@ -139,7 +139,7 @@ Scroll Lock stops the 8080 and shows the debugger : the code around PC, the regi
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
 control.py try game.cin         copy a tape to the SD card, and load it

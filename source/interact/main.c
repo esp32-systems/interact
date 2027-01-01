@@ -10,7 +10,7 @@
 // *******************************************************************************************
 //
 //      Runs the Interact in real time, a frame (a 60th of a second) at a time. Scroll Lock stops it, in the
-//      debugger (the runtime's -debug starts it stopped), and Print Screen opens the menu. In the runtime
+//      debugger (the runtime's -debug starts it stopped), and Ctrl-F11 opens the menu. In the runtime
 //      the options in help.txt can be given.
 //
 
@@ -126,7 +126,7 @@ int MAINPROGRAM(void) {
     DBGSetMachine(IFCPeek,IFCGetDebugInfo,_Restart);
     DBGSetIdle(CTLUpdate);                                                          // Commands work in the debugger too.
     #endif
-    LOG("Interact Family Computer : Print Screen the menu, Scroll Lock the debugger");
+    LOG("Interact Family Computer : Ctrl-F11 the menu, Scroll Lock the debugger");
     IFCStartClock();
     while (COMAppRunning()) {
         CTLUpdate();                                                                // Commands from control.py
