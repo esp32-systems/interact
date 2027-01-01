@@ -9,7 +9,7 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      Print Screen, F12       The menu
+//      Print Screen            The menu
 //      Ctrl-Escape             Restart : off and on, with the memory cleared
 //      Ctrl-Backspace          The reset button, which keeps it
 //      Ctrl-F12                Turbo, on or off : as fast as it will go
